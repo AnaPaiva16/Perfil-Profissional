@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LRPD - Roupas, Acessórios & Make</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fdf6f9;
+            color: #334155;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ANÚNCIO FIXO DE INAUGURAÇÃO NO TOPO */
+        .banner-inauguracao {
+            background: linear-gradient(90deg, #ec4899 0%, #0284c7 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .cupom-badge {
+            background-color: #ffffff;
+            color: #be185d;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 700;
+            margin-left: 5px;
+        }
+
+        /* HEADER & ÁREA DO LOGO REDONDO */
+        header {
+            background: linear-gradient(135deg, #e0f2fe 0%, #fbcfe8 100%);
+            text-align: center;
+            padding: 25px 20px;
+            border-bottom: 3px solid #f472b6;
+            box-shadow: 0 4px 15px rgba(244, 114, 182, 0.15);
+            position: relative;
+        }
+
+        /* CONFIGURAÇÃO DO LOGO PERFEITAMENTE REDONDO */
+        .logo-container {
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-img {
+            width: 140px;           /* Largura fixa */
+            height: 140px;          /* Altura fixa igual à largura */
+            border-radius: 50%;     /* Deixa 100% redondo */
+            object-fit: cover;      /* Evita que a imagem estique ou distorça */
+            border: 3px solid #ffffff;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.25);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        header h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #be185d;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #0369a1;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        nav {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        nav a, .btn-carrinho-topo, .btn-cadastro-topo {
+            color: #be185d;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 18px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid #fbcfe8;
+            font-size: 0.9rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        nav a:hover, .btn-carrinho-topo:hover, .btn-cadastro-topo:hover {
+            background-color: #ec4899;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .btn-carrinho-topo {
+            background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+            color: #ffffff !important;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 10px rgba(236, 72, 153, 0.3);
+        }
+
+        .btn-cadastro-topo {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            color: #ffffff !important;
+            border: none;
+            box-shadow: 0 3px 10px rgba(2, 132, 199, 0.3);
+        }
+
+        .badge-count {
+            background-color: #ffffff;
+            color: #be185d;
+            border-radius: 50%;
+            padding: 2px 7px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* CONTAINER DESKTOP */
+        .container-desktop {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 30px;
+        }
+
+        /* SIDEBAR FILTROS */
+        aside#filtros {
+            background: #ffffff;
+            padding: 22px;
+            border-radius: 15px;
+            border: 2px solid #bae6fd;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+            height: fit-content;
+        }
+
+        aside#filtros h3 {
+            color: #0284c7;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #bae6fd;
+        }
+
+        aside select {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            outline: none;
+            font-family: inherit;
+        }
+
+        /* VITRINE DE PRODUTOS */
+        main#produtos h2 {
+            font-size: 1.8rem;
+            color: #be185d;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .grid-vitrine {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        section.card-produto {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #fbcfe8;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        section.card-produto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.18);
+        }
+
+        section.card-produto h3 {
+            color: #0f172a;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        section.card-produto img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        section.card-produto p {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .preco {
+            font-size: 1.2rem;
+            color: #be185d;
+            margin: 8px 0;
+            display: block;
+        }
+
+        ul.tamanhos {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        ul.tamanhos li {
+            background-color: #f0f9ff;
+            color: #0369a1;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid #bae6fd;
+        }
+
+        button.btn-add {
+            background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+            color: #ffffff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: opacity 0.3s ease;
+            box-shadow: 0 4px 10px rgba(236, 72, 153, 0.25);
+        }
+
+        button.btn-add:hover {
+            opacity: 0.9;
+        }
+
+        /* MODAL DE CADASTRO */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(3px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.ativo {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-cadastro {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 420px;
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.2);
+            border: 2px solid #fbcfe8;
+            position: relative;
+            text-align: center;
+        }
+
+        .modal-cadastro h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #be185d;
+            margin-bottom: 5px;
+        }
+
+        .modal-cadastro p.sub {
+            color: #0369a1;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .frete-gratis-box {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #15803d;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            border-color: #ec4899;
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.15);
+        }
+
+        .btn-salvar-cadastro {
+            background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 25px;
+            width: 100%;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+            margin-top: 10px;
+        }
+
+        .btn-fechar-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: #94a3b8;
+            cursor: pointer;
+        }
+
+        /* CARRINHO LATERAL */
+        .carrinho-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(2px);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .carrinho-overlay.ativo {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .carrinho-drawer {
+            position: fixed;
+            top: 0;
+            right: -380px;
+            width: 380px;
+            max-width: 90vw;
+            height: 100vh;
+            background-color: #ffffff;
+            z-index: 999;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .carrinho-drawer.aberto {
+            right: 0;
+        }
+
+        .drawer-header {
+            background: linear-gradient(135deg, #e0f2fe 0%, #fbcfe8 100%);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f472b6;
+        }
+
+        .drawer-header h2 {
+            color: #be185d;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-fechar-drawer {
+            background: #ffffff;
+            border: 1px solid #fbcfe8;
+            color: #be185d;
+            font-size: 1.2rem;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .drawer-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .carrinho-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            border-bottom: 1px solid #f1f5f9;
+            background-color: #faf5f8;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .carrinho-item-info h4 {
+            font-size: 0.9rem;
+            color: #0f172a;
+        }
+
+        .carrinho-item-info p {
+            font-size: 0.8rem;
+            color: #be185d;
+            font-weight: 600;
+        }
+
+        .btn-remover-item {
+            background: #ef4444;
+            color: #ffffff;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .carrinho-vazio {
+            text-align: center;
+            color: #94a3b8;
+            margin-top: 40px;
+            font-size: 0.95rem;
+        }
+
+        .drawer-footer {
+            padding: 20px;
+            background-color: #fdf6f9;
+            border-top: 1px solid #fbcfe8;
+        }
+
+        .cupom-box {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .cupom-box input {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .cupom-box button {
+            background-color: #0284c7;
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .drawer-linha {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+
+        .drawer-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0369a1;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 10px;
+        }
+
+        .drawer-total span:last-child {
+            color: #be185d;
+        }
+
+        .btn-finalizar {
+            width: 100%;
+            background: linear-gradient(135deg, #0284c7 0%, #db2777 100%);
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(219, 39, 119, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #0f172a;
+            color: #94a3b8;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="banner-inauguracao">
+        🎉 GRANDE INAUGURAÇÃO LRPD! Use o cupom <span class="cupom-badge">INAUGURA10</span> para ganhar 10% OFF em qualquer pedido!
+    </div>
+
+    <header>
+        <div class="logo-container">
+            <img src="static/logo.png" alt="Logo LRPD Moda & Beleza" class="logo-img" id="img-logo">
+        </div>
+
+        <h1>Moda & Beleza</h1>
+        <p>Sua loja virtual completa de roupas, acessórios e maquiagens!</p>
+
+        <nav>
+            <a href="#produtos">Produtos</a>
+            <a href="#filtros">Filtros</a>
+            <button class="btn-cadastro-topo" id="btn-user-status" onclick="abrirModalCadastro()">
+                👤 Cadastre-se & Ganhe Frete Grátis
+            </button>
+            <button class="btn-carrinho-topo" onclick="abrirCarrinho()">
+                🛒 Sacola <span class="badge-count" id="contador-carrinho">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <div class="container-desktop">
+
+        <aside id="filtros">
+            <h3>Filtre seus Produtos</h3>
+            <form>
+                <label><strong>Categoria:</strong></label><br>
+                <select>
+                    <option>Todas</option>
+                    <option>Roupas Femininas</option>
+                    <option>Acessórios</option>
+                    <option>Maquiagem & Makes</option>
+                </select><br><br>
+
+                <p><strong>Opções de Frete:</strong></p>
+                <input type="checkbox" id="frete">
+                <label for="frete">Frete Grátis</label><br><br>
+
+                <p><strong>Condição:</strong></p>
+                <input type="radio" name="cond" checked> Lançamentos<br>
+                <input type="radio" name="cond"> Promoção / Outlet
+            </form>
+        </aside>
+
+        <main id="produtos">
+            <h2>Vitrine LRPD - Nossos Destaques</h2>
+
+            <div class="grid-vitrine">
+                <section class="card-produto">
+                    <div>
+                        <h3>Vestido Rosa Elegante LRPD</h3>
+                        <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400" alt="Vestido Rosa Elegante">
+                        <p>Vestido leve, tecido de alta qualidade em tom rosa suave.</p>
+                        <span class="preco"><strong>R$ 189,90</strong></span>
+                        <ul class="tamanhos">
+                            <li>P</li>
+                            <li>M</li>
+                            <li>G</li>
+                        </ul>
+                    </div>
+                    <button class="btn-add" onclick="adicionarAoCarrinho('Vestido Rosa Elegante', 189.90)">Adicionar ao Carrinho</button>
+                </section>
+
+                <section class="card-produto">
+                    <div>
+                        <h3>Kit de Batons & Make LRPD Glow</h3>
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400" alt="Kit de Maquiagem">
+                        <p>Kit completo com batons matte e tons de azul e rosa.</p>
+                        <span class="preco"><strong>R$ 119,90</strong></span>
+                    </div>
+                    <button class="btn-add" onclick="adicionarAoCarrinho('Kit de Batons & Make LRPD', 119.90)">Adicionar ao Carrinho</button>
+                </section>
+
+                <section class="card-produto">
+                    <div>
+                        <h3>Bolsa Baby Blue LRPD</h3>
+                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400" alt="Bolsa Azul Celeste">
+                        <p>Bolsa de ombro feminina em tom azul pastel sofisticado.</p>
+                        <span class="preco"><strong>R$ 149,90</strong></span>
+                    </div>
+                    <button class="btn-add" onclick="adicionarAoCarrinho('Bolsa Baby Blue LRPD', 149.90)">Adicionar ao Carrinho</button>
+                </section>
+
+                <section class="card-produto">
+                    <div>
+                        <h3>Conjunto Moletom Rosa & Azul</h3>
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400" alt="Conjunto Fashion">
+                        <p>Moletom super confortável e estiloso para o dia a dia.</p>
+                        <span class="preco"><strong>R$ 169,90</strong></span>
+                        <ul class="tamanhos">
+                            <li>P</li>
+                            <li>M</li>
+                            <li>G</li>
+                        </ul>
+                    </div>
+                    <button class="btn-add" onclick="adicionarAoCarrinho('Conjunto Moletom Rosa & Azul', 169.90)">Adicionar ao Carrinho</button>
+                </section>
+
+                <section class="card-produto">
+                    <div>
+                        <h3>Paleta de Sombras Pastel LRPD</h3>
+                        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=400" alt="Paleta de Sombras">
+                        <p>Cores de alta pigmentação com acabamento aveludado.</p>
+                        <span class="preco"><strong>R$ 89,90</strong></span>
+                    </div>
+                    <button class="btn-add" onclick="adicionarAoCarrinho('Paleta de Sombras Pastel', 89.90)">Adicionar ao Carrinho</button>
+                </section>
+
+                <section class="card-produto">
+                    <div>
+                        <h3>Kit Brincos & Acessórios Folheados</h3>
+                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400" alt="Brincos Elegantes">
+                        <p>Design delicado com pedras em tom cristal e rosa.</p>
+                        <span class="preco"><strong>R$ 69,90</strong></span>
+                    </div>
+                    <button class="btn-add" onclick="adicionarAoCarrinho('Kit Brincos & Acessórios', 69.90)">Adicionar ao Carrinho</button>
+                </section>
+            </div>
+        </main>
+
+    </div>
+
+    <div class="modal-overlay" id="modal-cadastro">
+        <div class="modal-cadastro">
+            <button class="btn-fechar-modal" onclick="fecharModalCadastro()">✕</button>
+            <h2>LRPD Club</h2>
+            <p class="sub">Crie sua conta para primeira compra!</p>
+
+            <div class="frete-gratis-box">
+                🚚 <strong>OFERTA ESPECIAL:</strong> Ao concluir o cadastro você ganha <strong>FRETE GRÁTIS</strong> no primeiro pedido com o cupom <span style="text-decoration: underline;">PRIMEIRAGRATIS</span>!
+            </div>
+
+            <form onsubmit="salvarCadastro(event)">
+                <div class="form-group">
+                    <label for="nome">Seu Nome Completo:</label>
+                    <input type="text" id="nome" placeholder="Ex: Ana Maria" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail de cadastro:</label>
+                    <input type="email" id="email" placeholder="seuemail@exemplo.com" required>
+                </div>
+                <button type="submit" class="btn-salvar-cadastro">Criar Conta & Ativar Frete Grátis</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="carrinho-overlay" id="overlay-carrinho" onclick="fecharCarrinho()"></div>
+
+    <div class="carrinho-drawer" id="drawer-carrinho">
+        <div class="drawer-header">
+            <h2>🛍️ Sua Sacola LRPD</h2>
+            <button class="btn-fechar-drawer" onclick="fecharCarrinho()">✕</button>
+        </div>
+
+        <div class="drawer-body" id="itens-drawer">
+            </div>
+
+        <div class="drawer-footer">
+            <div class="cupom-box">
+                <input type="text" id="input-cupom" placeholder="Insira o Cupom">
+                <button onclick="aplicarCupom()">Aplicar</button>
+            </div>
+
+            <div class="drawer-linha">
+                <span>Subtotal:</span>
+                <span id="drawer-subtotal">R$ 0,00</span>
+            </div>
+            <div class="drawer-linha">
+                <span>Frete:</span>
+                <span id="drawer-frete" style="font-weight: 600; color: #0284c7;">R$ 15,00</span>
+            </div>
+
+            <div class="drawer-total">
+                <span>Total:</span>
+                <span id="drawer-total-valor">R$ 0,00</span>
+            </div>
+            <button class="btn-finalizar" onclick="alert('Pedido efetuado! Obrigado por comprar na LRPD! 💕')">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 LRPD Moda & Beleza. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        let carrinho = [
+            { nome: 'Vestido Rosa Elegante', preco: 189.90, quantidade: 1 },
+            { nome: 'Kit de Batons & Make LRPD', preco: 119.90, quantidade: 1 }
+        ];
+
+        let valorFrete = 15.00;
+        let descontoPorcentagem = 0;
+
+        function abrirModalCadastro() {
+            document.getElementById('modal-cadastro').classList.add('ativo');
+        }
+
+        function fecharModalCadastro() {
+            document.getElementById('modal-cadastro').classList.remove('ativo');
+        }
+
+        function salvarCadastro(event) {
+            event.preventDefault();
+            const nome = document.getElementById('nome').value;
+
+            document.getElementById('btn-user-status').innerHTML = `🌸 Olá, ${nome}!`;
+            
+            fecharModalCadastro();
+            alert(`Parabéns, ${nome}! Seu cadastro foi concluído e o cupom "PRIMEIRAGRATIS" foi aplicado no seu carrinho! 🚚✨`);
+            
+            document.getElementById('input-cupom').value = 'PRIMEIRAGRATIS';
+            aplicarCupom();
+        }
+
+        function abrirCarrinho() {
+            document.getElementById('drawer-carrinho').classList.add('aberto');
+            document.getElementById('overlay-carrinho').classList.add('ativo');
+        }
+
+        function fecharCarrinho() {
+            document.getElementById('drawer-carrinho').classList.remove('aberto');
+            document.getElementById('overlay-carrinho').classList.remove('ativo');
+        }
+
+        function aplicarCupom() {
+            const cupom = document.getElementById('input-cupom').value.trim().toUpperCase();
+            
+            if (cupom === 'INAUGURA10') {
+                descontoPorcentagem = 0.10;
+                alert('Cupom INAUGURA10 aplicado! 10% de desconto ativado no subtotal! 🎉');
+            } else if (cupom === 'PRIMEIRAGRATIS') {
+                valorFrete = 0;
+                document.getElementById('drawer-frete').innerText = 'GRÁTIS 🎉';
+                document.getElementById('drawer-frete').style.color = '#22c55e';
+                alert('Cupom de primeira compra aplicado! Frete Grátis ativado! 🚚✨');
+            } else {
+                alert('Cupom inválido! Use INAUGURA10 para 10% OFF ou cadastre-se para PRIMEIRAGRATIS.');
+            }
+            atualizarCarrinho();
+        }
+
+        function atualizarCarrinho() {
+            const containerItens = document.getElementById('itens-drawer');
+            const subtotalElemento = document.getElementById('drawer-subtotal');
+            const totalElemento = document.getElementById('drawer-total-valor');
+            const contadorElemento = document.getElementById('contador-carrinho');
+
+            containerItens.innerHTML = '';
+            let subtotal = 0;
+            let totalItens = 0;
+
+            if (carrinho.length === 0) {
+                containerItens.innerHTML = '<div class="carrinho-vazio">Sua sacola de compras está vazia 🛍️</div>';
+            } else {
+                carrinho.forEach((item, index) => {
+                    subtotal += item.preco * item.quantidade;
+                    totalItens += item.quantidade;
+
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'carrinho-item';
+                    itemDiv.innerHTML = `
+                        <div class="carrinho-item-info">
+                            <h4>${item.nome}</h4>
+                            <p>Qtd: ${item.quantidade}x | R$ ${item.preco.toFixed(2).replace('.', ',')}</p>
+                        </div>
+                        <button class="btn-remover-item" onclick="removerDoCarrinho(${index})">Remover</button>
+                    `;
+                    containerItens.appendChild(itemDiv);
+                });
+            }
+
+            if (descontoPorcentagem > 0) {
+                subtotal = subtotal * (1 - descontoPorcentagem);
+            }
+
+            const totalFinal = subtotal > 0 ? (subtotal + valorFrete) : 0;
+
+            subtotalElemento.innerText = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+            totalElemento.innerText = `R$ ${totalFinal.toFixed(2).replace('.', ',')}`;
+            contadorElemento.innerText = totalItens;
+        }
+
+        function adicionarAoCarrinho(nome, preco) {
+            const itemExistente = carrinho.find(item => item.nome === nome);
+            if (itemExistente) {
+                itemExistente.quantidade++;
+            } else {
+                carrinho.push({ nome: nome, preco: preco, quantidade: 1 });
+            }
+            atualizarCarrinho();
+            abrirCarrinho();
+        }
+
+        function removerDoCarrinho(index) {
+            carrinho.splice(index, 1);
+            atualizarCarrinho();
+        }
+
+        atualizarCarrinho();
+    </script>
+
+</body>
+</html>
